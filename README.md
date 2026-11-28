@@ -49,7 +49,7 @@ python3 -m http.server 4173 &
 
 ## The share card
 
-The "share" buttons (topbar on phones, hero chips, contact section) open a `<dialog>` that fills a phone screen: name, email and phone in large type, then a QR code that adds the contact when scanned. It is meant to be held up for someone to read or scan. The buttons need JS, so they are hidden without it, and the card never prints.
+The "share" buttons (topbar on phones, hero chips, contact section) open a `<dialog>` that fills a phone screen with a flip card: name, email and phone on the front, all in the same large uppercase type (sized so the email fits on one line), and on the back a QR code that adds the contact when scanned. Tapping the card flips it. It is meant to be held up for someone to read or scan. The buttons need JS, so they are hidden without it, and the card never prints.
 
 The QR code and `.vcf` are static files holding the same vCard. If the name, email or phone changes, regenerate both (needs `pip install segno`):
 

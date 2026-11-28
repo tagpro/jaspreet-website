@@ -84,15 +84,42 @@
   if (initial) { initial.open = true; select(initial.id); }
 
   /* ---------- share card ---------- */
-  // Any [data-share-open] control opens the full-screen contact card. Esc and
+  // Any [data-share-open] control opens the full-screen contact card, a flip
+  // card with the details on the front and the QR code on the back. Esc and
   // the Android back gesture close it natively; so do the close button and a
   // click on the backdrop (only reachable on wider screens, where it is a card).
   var share = document.getElementById('share');
   if (share && typeof share.showModal === 'function') {
     var opener = null;
+    var card = share.querySelector('[data-share-card]');
+    var faces = card ? card.querySelectorAll('.share-face') : [];
+
+    // Front = details, back = QR code. The face turned away is inert, so it
+    // can't be focused or read out while hidden.
+    function flip(toBack) {
+      if (faces.length !== 2) return;
+      card.classList.toggle('is-flipped', toBack);
+      faces[0].inert = toBack;
+      faces[1].inert = !toBack;
+    }
+
+    if (card) {
+      // The whole card is the tap target; clicks on the face buttons bubble
+      // here too, so they need no handler of their own.
+      card.addEventListener('click', function () {
+        var toBack = !card.classList.contains('is-flipped');
+        var keepFocus = card.contains(document.activeElement);
+        flip(toBack);
+        if (keepFocus) {
+          faces[toBack ? 1 : 0].querySelector('[data-share-flip]').focus({ preventScroll: true });
+        }
+      });
+    }
+
     document.querySelectorAll('[data-share-open]').forEach(function (button) {
       button.addEventListener('click', function () {
         opener = button;
+        flip(false); // always open on the details side
         share.showModal();
         share.scrollTop = 0;
       });
