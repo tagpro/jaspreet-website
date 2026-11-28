@@ -20,6 +20,7 @@ Push to `master` to deploy.
 | `css/site.css`  | All styles: design tokens, light/dark themes, print |
 | `js/site.js`    | Theme toggle + trace interaction. Progressive enhancement only |
 | `assets/Jaspreet-Singh-CV.pdf` | Downloadable CV, **generated from `index.html`**, see below |
+| `img/contact-qr.svg`, `assets/jaspreet-singh.vcf` | The share card's QR code (a vCard) and the matching downloadable contact card, see below |
 | `Jaspreet Singh CV.md` | Source CV the page is written from. **Git-ignored**, because it lists referees' personal phone numbers, and this repo is public |
 | `copier.html`   | Unrelated standalone cover-letter tool, the only user of `js/clipboard.min.js` |
 | `CNAME`         | Custom domain for GitHub Pages |
@@ -45,6 +46,26 @@ python3 -m http.server 4173 &
 ```
 
 `--disable-javascript` is load-bearing: with JS off, every role card stays open (they ship that way), which is exactly the full-content state the PDF needs. The `@media print` block handles the rest: it restores the contact details, swaps in a phone number, un-truncates the trace labels, and hides anything meaningless on paper (nav, theme toggle, "select a span", and `.self-link`, which is any link pointing at the PDF itself).
+
+## The share card
+
+The "share" buttons (topbar on phones, hero chips, contact section) open a `<dialog>` that fills a phone screen: name, email and phone in large type, then a QR code that adds the contact when scanned. It is meant to be held up for someone to read or scan. The buttons need JS, so they are hidden without it, and the card never prints.
+
+The QR code and `.vcf` are static files holding the same vCard. If the name, email or phone changes, regenerate both (needs `pip install segno`):
+
+```sh
+python3 - <<'PY'
+import segno
+vcard = "\r\n".join(["BEGIN:VCARD", "VERSION:3.0", "N:Singh;Jaspreet;;;", "FN:Jaspreet Singh",
+    "TITLE:Senior Software Engineer", "TEL;TYPE=CELL:+61450327168",
+    "EMAIL;TYPE=INTERNET:findjsk@gmail.com", "URL:https://www.jaspreet.info/", "END:VCARD"])
+open("assets/jaspreet-singh.vcf", "w", newline="").write(vcard + "\r\n")
+segno.make(vcard, error="m").save("img/contact-qr.svg", border=4, dark="#000000", light="#ffffff",
+    omitsize=True, xmldecl=False, nl=False, title="QR code: Jaspreet Singh contact card")
+PY
+```
+
+The QR is always black on white, with its own quiet zone, so it scans in dark mode too.
 
 ## Accessibility and no-JS behaviour
 

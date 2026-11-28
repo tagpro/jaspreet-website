@@ -74,7 +74,10 @@
 <a class="skip" href="#top">Skip to content</a>
 
 <header class="topbar container">
-  <a class="wordmark" href="#top">jaspreet.info</a>
+  <div class="topbar-brand">
+    <a class="wordmark" href="#top">jaspreet.info</a>
+    <button class="chip-share top-share js-only" type="button" data-share-open><svg class="qr-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h6v6H1zM3 3v2h2V3zM9 1h6v6H9zM11 3v2h2V3zM1 9h6v6H1zM3 11v2h2v-2zM9 9h2v2H9zM13 9h2v2h-2zM11 11h2v2h-2zM9 13h2v2H9zM13 13h2v2h-2z"/></svg> share</button>
+  </div>
   <nav class="topnav" aria-label="Site">
     <a href="#experience">experience</a>
     <a href="#skills">skills</a>
@@ -100,6 +103,8 @@
         <!-- Printed, this page is the CV: it needs a phone number on sheet one
              and must not offer a link to itself. -->
         <li class="print-only"><a href="tel:+61450327168">+61 450 327 168</a></li>
+        <!-- Opens the full-screen contact card (needs JS, so hidden without it). -->
+        <li class="js-only chip-share-li"><button class="chip-share" type="button" data-share-open><svg class="qr-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h6v6H1zM3 3v2h2V3zM9 1h6v6H9zM11 3v2h2V3zM1 9h6v6H1zM3 11v2h2v-2zM9 9h2v2H9zM13 9h2v2h-2zM11 11h2v2h-2zM9 13h2v2H9zM13 13h2v2h-2z"/></svg> share contact</button></li>
       </ul>
     </div>
     <img class="portrait" src="img/Selfie-2025-08.jpg" alt="Jaspreet Singh" width="868" height="868">
@@ -401,6 +406,7 @@
     <p class="section-note">For roles, contract work, or a conversation about backend systems, email works best.</p>
     <div class="contact-actions">
       <a class="btn" href="mailto:findjsk@gmail.com">Email me</a>
+      <button class="btn btn-ghost js-only" type="button" data-share-open><svg class="qr-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M1 1h6v6H1zM3 3v2h2V3zM9 1h6v6H9zM11 3v2h2V3zM1 9h6v6H1zM3 11v2h2v-2zM9 9h2v2H9zM13 9h2v2h-2zM11 11h2v2h-2zM9 13h2v2H9zM13 13h2v2h-2z"/></svg> Share contact</button>
       <ul class="contact-links">
         <li><a href="tel:+61450327168">+61 450 327 168</a></li>
         <li><a href="https://github.com/tagpro">github.com/tagpro</a></li>
@@ -416,6 +422,31 @@
   <span>&copy; 2026 Jaspreet Singh &middot; jaspreet.info</span>
   <span>one static page &middot; no framework &middot; span lengths are real durations</span>
 </footer>
+
+<!-- ================= share card =================
+     Full screen on a phone, so it can be held up to be read or scanned.
+     The QR code is a vCard: scanning it offers "add to contacts". It is a
+     static file; if the email or phone changes, regenerate it and
+     assets/jaspreet-singh.vcf together (see README). -->
+<dialog class="share" id="share" aria-labelledby="share-name">
+  <div class="share-inner">
+    <div class="share-top">
+      <p class="eyebrow">Contact card</p>
+      <button class="share-close" type="button" data-share-close autofocus aria-label="Close contact card">close &times;</button>
+    </div>
+    <h2 class="share-name" id="share-name">Jaspreet Singh</h2>
+    <p class="share-role">Senior software engineer &middot; Melbourne</p>
+    <dl class="share-info">
+      <div><dt>Email</dt><dd><a href="mailto:findjsk@gmail.com">findjsk@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+61450327168">+61 450 327 168</a></dd></div>
+    </dl>
+    <figure class="share-qr">
+      <img src="img/contact-qr.svg" alt="QR code that adds Jaspreet Singh's name, email and phone to your contacts" width="65" height="65">
+      <figcaption>Scan with a phone camera to save this contact</figcaption>
+    </figure>
+    <p class="share-more"><a href="assets/jaspreet-singh.vcf" download>save contact (.vcf)</a> &middot; www.jaspreet.info</p>
+  </div>
+</dialog>
 
 <script src="js/site.js"></script>
 </body>

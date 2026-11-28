@@ -83,6 +83,38 @@
 
   if (initial) { initial.open = true; select(initial.id); }
 
+  /* ---------- share card ---------- */
+  // Any [data-share-open] control opens the full-screen contact card. Esc and
+  // the Android back gesture close it natively; so do the close button and a
+  // click on the backdrop (only reachable on wider screens, where it is a card).
+  var share = document.getElementById('share');
+  if (share && typeof share.showModal === 'function') {
+    var opener = null;
+    document.querySelectorAll('[data-share-open]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        opener = button;
+        share.showModal();
+        share.scrollTop = 0;
+      });
+    });
+    share.addEventListener('click', function (event) {
+      if (event.target.closest('[data-share-close]')) { share.close(); return; }
+      if (event.target !== share) return;
+      var box = share.getBoundingClientRect();
+      var outside = event.clientX < box.left || event.clientX > box.right ||
+                    event.clientY < box.top || event.clientY > box.bottom;
+      if (outside) share.close();
+    });
+    share.addEventListener('close', function () {
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  } else {
+    // No <dialog> support: drop the buttons rather than leave them dead.
+    document.querySelectorAll('[data-share-open]').forEach(function (button) {
+      (button.closest('.chip-share-li') || button).style.setProperty('display', 'none', 'important');
+    });
+  }
+
   /* ---------- print ---------- */
   // Collapsed <details> print as headings only, which would silently drop most
   // of the CV. Open everything for the print job, then restore.
